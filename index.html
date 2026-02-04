@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adrija, Will You Be My Valentine? 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pink:#FFB3D9;
+  --soft-pink:#FFE5F1;
+  --coral:#FF8FAB;
+  --beige:#FFF5E4;
+  --red:#FF4D6D;
+  --text:#4a3b3b;
+}
+
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,var(--soft-pink),var(--beige));
+  color:var(--text);
+  text-align:center;
+}
+
+section{
+  padding:40px 20px;
+}
+
+h1,h2{
+  color:var(--red);
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:var(--coral);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Envelope */
+.envelope{
+  width:260px;
+  margin:20px auto;
+  background:white;
+  border-radius:10px;
+  padding:20px;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.letter{
+  display:none;
+  margin-top:15px;
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* Photos */
+.photos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  max-width:700px;
+  margin:auto;
+}
+
+.photo-card{
+  background:white;
+  border-radius:15px;
+  padding:15px;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.photo-card img{
+  width:100%;
+  border-radius:10px;
+  display:none;
+}
+
+.photo-card p{
+  font-size:14px;
+}
+
+/* Dates */
+.date-item{
+  background:white;
+  margin:10px auto;
+  padding:15px;
+  max-width:500px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Surprise */
+.surprise-message{
+  display:none;
+  margin:10px auto;
+  max-width:400px;
+  background:white;
+  padding:15px;
+  border-radius:15px;
+}
+
+/* Yes / No */
+.yes{
+  background:#ff4d6d;
+  font-size:18px;
+}
+
+.no{
+  background:#999;
+  position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <h1>Adrija 💖</h1>
+  <h2>Will you be my Valentine?</h2>
+
+  <button class="yes" onclick="celebrate()">YES 💘</button>
+  <button class="no" id="noBtn" onmouseover="runAway()">NO 😜</button>
+</section>
+
+<section>
+  <h2>💌 A Letter for You</h2>
+  <div class="envelope" onclick="openLetter()">
+    📩 Click to open
+    <div class="letter" id="letter">
+      Dear Adrija,<br><br>
+      Somewhere between random talks and quiet moments,
+      you became my favorite part of every day.<br><br>
+      You’re not perfect, I’m not perfect —
+      but together, it feels right.<br><br>
+      Always yours,<br>
+      <b>Sid 💙</b>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📸 Our Little Memories</h2>
+  <div class="photos">
+    <div class="photo-card" onclick="showPhoto(this)">
+      🌸
+      <img src="images/image3.jpeg">
+      <p>WHEN WE MET AFTER A VERY LONG TIME</p>
+    </div>
+    <div class="photo-card" onclick="showPhoto(this)">
+      😄
+      <img src="images/image2.jpeg">
+      <p> WHEN WE USED TO SPEND A LOT OF TIME TOGETHER</p>
+    </div>
+    <div class="photo-card" onclick="showPhoto(this)">
+      🌅
+      <img src="images/image1.jpeg">
+      <p> WHEN I REALIZED HOW SPECIAL YOU TRUELY ARE 💗</p>
+    </div>
+    <div class="photo-card" onclick="showPhoto(this)">
+      💫
+      <img src="images/travel.jpeg">
+      <p>WHEN WE WENT FOR LALBAUG DARSHAN TOGETHER FOR THE FIRST TIME </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🗓️ Date Plans</h2>
+  <div class="date-item">🍦 Ice cream + long walk</div>
+  <div class="date-item">🎬 Movie night with commentary</div>
+  <div class="date-item">🍕 Street food date</div>
+  <div class="date-item">📚 Study date (mostly not studying)</div>
+  <div class="date-item">🚶 Random walks, deep talks</div>
+  <div class="date-item">✨ Dreaming about future</div>
+</section>
+
+<section>
+  <h2>🎁 Little Surprises</h2>
+
+  <button onclick="toggleSurprise(1)">Surprise 1 💌</button>
+  <div class="surprise-message" id="s1">You matter to me more than you know.</div>
+
+  <button onclick="toggleSurprise(2)">Surprise 2 💕</button>
+  <div class="surprise-message" id="s2">I choose you. Again. Always.</div>
+
+  <button onclick="toggleSurprise(3)">Surprise 3 🌙</button>
+  <div class="surprise-message" id="s3">Even silence feels safe with you.</div>
+</section>
+
+<footer style="padding:30px">
+  Made with real feelings by <b>Sid 💙</b>
+</footer>
+
+<script>
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+
+function showPhoto(card){
+  card.querySelector("img").style.display="block";
+}
+
+function toggleSurprise(n){
+  let el=document.getElementById("s"+n);
+  el.style.display= el.style.display==="block"?"none":"block";
+}
+
+function runAway(){
+  let btn=document.getElementById("noBtn");
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+function celebrate(){
+  alert("YAY! Adrija said YES 💖");
+}
+</script>
+
+</body>
+</html>
